@@ -55,19 +55,19 @@ This operation lets the player join the next available Trivia Game.
 #### Request Parameters
 | Parameter     | Required      | Type          | Description   |
 | ------------- | ------------- | ------------- | ------------- |
-| name          | No            | string        | The display name of the player|
+| name          | Yes           | string        | The display name of the player|
 
 #### Response Parameters 
 | Parameter     | Type          | Description   |
 | ------------- | ------------- | ------------- |
-| tokenId       | string        | Unique identifier assigned to a player needed to retrieve gameId and playerId. |
+| tokenId       | string        | Unique identifier returned to a player needed to retrieve gameId and playerId. |
 
 ### Describe Token
 This can be used to retrieve the playerId, gameId and the status whether the player has been assigned to a game or not.
 #### Request Parameters
 | Parameter     | Required      | Type          | Description   |
 | ------------- | ------------- | ------------- | ------------- |
-| tokenId       | Yes           | string        | Unique identifier assigned to a player needed to retrieve gameId and playerId. |
+| tokenId       | Yes           | string        | Unique identifier returned to a player needed to retrieve gameId and playerId. |
 
 #### Response Parameters 
 | Parameter     | Type          | Description   |
