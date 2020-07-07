@@ -60,8 +60,21 @@ This operation lets the player join the next available Trivia Game.
 #### Response Parameters 
 | Parameter     | Type          | Description   |
 | ------------- | ------------- | ------------- |
-| status        | enum          | wait/joined   |
-| gameId        | string        | Unique identifier of the game to which the player gets joined to |
+| tokenId       | string        | Unique identifier assigned to a player needed to retrieve gameId and playerId. |
+
+### Describe Token
+This can be used to retrieve the playerId, gameId and the status whether the player has been assigned to a game or not.
+#### Request Parameters
+| Parameter     | Required      | Type          | Description   |
+| ------------- | ------------- | ------------- | ------------- |
+| tokenId       | Yes           | string        | Unique identifier assigned to a player needed to retrieve gameId and playerId. |
+
+#### Response Parameters 
+| Parameter     | Type          | Description   |
+| ------------- | ------------- | ------------- |
+| status        | enum          | status can be either `WAIT` or `JOINED`. It shows whether the player has been assigned to a game or not. |
+| playerId      | string        | UUID assigned to the player. This would be returned is the status is `JOINED`.|
+| gameId        | string        | Unique identifier of the game to which the player gets joined to. This would be returned is the status is `JOINED`. |
 
 ### Get question
 This can be used to display the question along with the multiple choices.
