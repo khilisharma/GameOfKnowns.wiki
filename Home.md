@@ -133,9 +133,10 @@ This operation displays the statistics for a question/round in a game.
 4. ResourceNotFoundException
 
 ## Database Collection
-The database stores two collections:
+The database stores these collections:
 1. games
 2. questions
+3. tokens
 
 ### games 
 | Parameter     | Type          | Description   |
@@ -151,6 +152,14 @@ The database stores two collections:
 | ------------- | ------------- | ------------- |
 | playerId      | string        | UUID assigned to the player. |
 | name          | string        | The display name of the player. |
+
+### token
+| Parameter     | Type          | Description   |
+| ------------- | ------------- | ------------- |
+| tokenId       | string        | Unique token for every request. |
+| playerId      | string        | UUID assigned to the player. |
+| gameId        | string        | Unique identifier of a game.|
+
 
 #### The games Example Collection 
 
