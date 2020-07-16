@@ -123,6 +123,21 @@ This operation displays the statistics for a question/round in a game.
 | playerId[]    | string        | List of playerId who submitted the right answer.  |
 | playerId[]    | string        | List of playerId who submitted the wrong answer.  |
 
+### Is Winner
+This operation displays whether the player is the winner of the game or not.
+
+#### Request Parameters
+| Parameter     | Required      | Type          | Description   |
+| ------------- | ------------- | ------------- | ------------- |
+| gameId        | Yes           | string        | Unique identifier of the game to which the player gets joined to.|
+| playerId      | Yes           | string        | Unique identifier for a player.|
+
+#### Response Parameters 
+| Parameter     | Type          | Description   |
+| ------------- | ------------- | ------------- |
+| isWinner      | string        | String says "IsWinner" if the player is a winner |
+
+
 
 
 
@@ -139,13 +154,17 @@ The database stores these collections:
 3. tokens
 
 ### games 
-| Parameter     | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| gameId        | string        | Unique identifier of a game.  |
-| round         | string        | Identifies the round in a game. |
-| players       | player[]      | An Array of players who played the round in the game. |
-| isBeingPlayed | boolean       | This is true when the game is ongoing. |
-| questionId    | string        | Unique identifier for a question. |
+| Parameter           | Type          | Description   |
+| -------------       | ------------- | ------------- |
+| gameId              | string        | Unique identifier of a game.  |
+| round               | string        | Identifies the round in a game. |
+| players             | player[]      | An Array of players who played the round in the game. |
+| createdAt           | timestamp     | The time at which the game was created. |
+| questionId          | string        | Unique identifier for a question. |
+| firstChoiceCount    | number        | Keeps the count of players who submitted first choice as their answer.|
+| secondChoiceCount   | number        | Keeps the count of players who submitted second choice as their answer. |
+| thirdChoiceCount    | number        | Keeps the count of players who submitted third choice as their answer. |
+
 
 #### player 
 | Parameter     | Type          | Description   |
@@ -159,75 +178,59 @@ The database stores these collections:
 | tokenId       | string        | Unique token for every request. |
 | playerId      | string        | UUID assigned to the player. |
 | gameId        | string        | Unique identifier of a game.|
+| playerName    | string        | Name of the player.|
 
 
 #### The games Example Collection 
 
 ```
-db.game.insertMany([
-   {
-       "gameId" : G1,
-       “round” : R1,
-       "players" : [
-           {
-               "playerId" : 1,
-               "name" : “ John”
-           },
-           {
-               "playerId" : 2,
-               "name" : “Matt”
-           },
-           {
-               "playerId" : 3,
-               "name" : “Stella”
-           },
-           {
-               "playerId" : 4,
-               "name" : “Kristine”
-           }
-       ],
-      “isBeingPlayed” : true,
-      "questionId" : 1
-   }
-})
-
+{ "_id" : ObjectId("5f100156978f8c8fe7172e02"), "createdAt" : "1594884219", "firstChoiceCount" : 1, "gameId" : "G85c6c63e-6dbe-41df-bf66-78f71bdea928", "gameStatus" : "CLOSED", "players" : [ { "playerId" : "ee0bc05e-f3f6-4457-b39a-ffcd69ab76eb" } ], "questionId" : "92999544118897", "round" : "2", "secondChoiceCount" : 0, "thirdChoiceCount" : 0 }
 ```
 ### questions 
 | Parameter     | Type          | Description   |
 | ------------- | ------------- | ------------- |
 | questionId    | string        | Unique identifier for a question. |
-| answerId      | string        | Identifies the correct answer of a question.  |
-| text          | string        | Text of a question. |
-| choices       | choice[]      | Multiple choices to answer a question.. |
+| rightAnswer   | object        | Key value pair which stores id and text. |
+| questionText  | string        | Text of a question. |
+| choices       | object        | Key-value pairs of individual choice.|
 
-#### choice
-
-| Parameter     | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| choiceId      | string        | Identifies a choice for a question’s answer. |
-| text          | string        | Text of a choice. |
 
 #### The questions Example Collection 
 ```
-db.questions.insertMany([
-   {
-       "questionId" : Q1,
-       “answerId” : 3,
-       "text" : “Who Played the character of Jon Snow in Game of Thrones?”
-       "choices" : [
-           {
-               "choiceId" : 1,
-               "text" : “Peter Dinklage”
-           },
-           {
-               "choiceId" : 2,
-               "text" : “Isaac Hempstead”
-          },
-          {
-               "choiceId" : 3,
-               "text" : “Kit Harrington”
-           }
-       ]
-   }
-})
+try{ db.questions.insertMany(
+  [
+  {
+    "questionId": "32562217468692",
+    "questionText": "Which of the following is not the name of a &quot;Bond Girl&quot;? ",
+    "rightAnswer": {
+      "id": "1",
+      "text": "Vanessa Kensington"
+    },
+    "choices": {
+      "1": "1",
+      "2": "Mary Goodnight",
+      "3": "Pam Bouvier"
+    }
+  },
+  {
+    "questionId": "759813378857",
+    "questionText": "Who created the digital distribution platform Steam?",
+    "rightAnswer": {
+      "id": "3",
+      "text": "Valve"
+    },
+    "choices": {
+      "1": "Ubisoft",
+      "2": "Pixeltail Games",
+      "3": "3"
+    }
+  }
+]
+); } catch(e){ print(e); };
+
+```
+
+#### The tokens Example Collection 
+```
+{ "_id" : ObjectId("5f0fef72978f8c8fe71717ff"), "gameId" : "Gab682157-4d18-48c6-9361-e78331bfaf38", "playerId" : "9f0b0aac-bbca-4193-9009-9f4704b94eb4", "playerName" : "asdasdasd", "tokenId" : "bd35b167-0636-44f7-b369-af8297a8354f" }
 ```
