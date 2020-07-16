@@ -232,5 +232,5 @@ try{ db.questions.insertMany(
 
 #### The tokens Example Collection 
 ```
-{ "_id" : ObjectId("5f0fef72978f8c8fe71717ff"), "gameId" : "Gab682157-4d18-48c6-9361-e78331bfaf38", "playerId" : "9f0b0aac-bbca-4193-9009-9f4704b94eb4", "playerName" : "asdasdasd", "tokenId" : "bd35b167-0636-44f7-b369-af8297a8354f" }
+"_id" : ObjectId("5f0fef72978f8c8fe71717ff"), "gameId" : "Gab682157-4d18-48c6-9361-e78331bfaf38", "playerId" : "9f0b0aac-bbca-4193-9009-9f4704b94eb4", "playerName" : "Jordan", "tokenId" : "bd35b167-0636-44f7-b369-af8297a8354f"
 ```
