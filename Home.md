@@ -16,7 +16,7 @@ all the platforms. The REST protocol separates the Client from the server and th
 2. Scalability : It is easier to distribute stateless application across load balanced servers.It is fairly easy to migrate to other servers and or make changes to the database. A stateless application is also easy to cache. 
 
 #### Design Pattern 1
-![](https://github.com/khilisharma/GameOfKnowns/blob/master/resources/First%20design%20Consideration.png)
+![](https://github.com/khilisharma/GameOfKnowns/blob/master/resources/First%20Design%20Consideration.png)
 
 ##### Pros
 1. The choice of Application Load Balancer is good because we will be dealing with HTTP Requests. Also, it would ensure:
