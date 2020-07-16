@@ -16,7 +16,7 @@ all the platforms. The REST protocol separates the Client from the server and th
 2. Scalability : It is easier to distribute stateless application across load balanced servers.It is fairly easy to migrate to other servers and or make changes to the database. A stateless application is also easy to cache. 
 
 #### Design Pattern 1
-![](https://github.com/khilisharma/GameOfKnowns/blob/master/resources/Design1.jpg)
+![](https://github.com/khilisharma/GameOfKnowns/blob/master/resources/First%20design%20Consideration.png)
 
 ##### Pros
 1. The choice of Application Load Balancer is good because we will be dealing with HTTP Requests. Also, it would ensure:
@@ -26,13 +26,12 @@ all the platforms. The REST protocol separates the Client from the server and th
    1. Fault tolerance
 2. No SQL database will ensure high performance and scalability . Since this has to be a huge question bank, it needs to be relatively faster. A document based database like **MongoDB** is a highly suitable option as it is very easy to scale, no complex joins are needed and requires zero cost!
 3. Flexibility to change schema structure as the business needs evolve.
-4. Using a messaging queue and workers are good choices to handle changes in load.
+
 ##### Cons
-1. Having a single messaging queue might create a bottleneck for incoming requests.
-2. Workers might become difficult components  to maintain as the number of users increase.
+
 
 #### Design Pattern 2
-![](https://github.com/khilisharma/GameOfKnowns/blob/master/resources/Design2.jpg) 
+![](https://github.com/khilisharma/GameOfKnowns/blob/master/resources/Second%20Design%20consideration.png)
 
 ##### Pros
 1. The choice of Application Load Balancer is good because we will be dealing with HTTP Requests. Also, it would ensure:
@@ -41,10 +40,13 @@ all the platforms. The REST protocol separates the Client from the server and th
    1. Immediate increase in capacity is easy to implement
    1. Fault tolerance
 2. A Distributed SQL database with shards can render decent performance for a less number of users.
+3. Using a messaging queue and workers are good choices to handle changes in load.
 ##### Cons
 1. For an increased number of users, a SQL database will give bad performance.
 SQLs might become more complex and retrieval of data will be slower.
 2. Increased Latency when querying because more than one shard must be searched. 
+3. Having a single messaging queue might create a bottleneck for incoming requests.
+4. Workers might become difficult components  to maintain as the number of users increase.
 
 ## Limitations
 The game does not store the profile of players and hence, they would not be able to see any historic data.
