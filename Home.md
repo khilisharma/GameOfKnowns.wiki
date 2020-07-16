@@ -28,6 +28,7 @@ all the platforms. The REST protocol separates the Client from the server and th
 3. Flexibility to change schema structure as the business needs evolve.
 
 ##### Cons
+1. Workers might become difficult components  to maintain as the number of users increase.
 
 
 #### Design Pattern 2
@@ -46,7 +47,6 @@ all the platforms. The REST protocol separates the Client from the server and th
 SQLs might become more complex and retrieval of data will be slower.
 2. Increased Latency when querying because more than one shard must be searched. 
 3. Having a single messaging queue might create a bottleneck for incoming requests.
-4. Workers might become difficult components  to maintain as the number of users increase.
 
 ## Limitations
 The game does not store the profile of players and hence, they would not be able to see any historic data.
